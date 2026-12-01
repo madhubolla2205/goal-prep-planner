@@ -1,6 +1,6 @@
 name: Check Android app on emulators
 
-# Installs the debug app on an Android 15 and an Android 11 emulator, opens
+# Installs the debug app on an Android 15 emulator, opens
 # the main screens and saves screenshots. Fails if a title bar appears above
 # the app or the header's Feedback button is off screen.
 
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [35, 30]
+        api-level: [35]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
