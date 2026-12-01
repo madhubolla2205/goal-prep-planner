@@ -136,7 +136,10 @@ const STATE = { goals: [plan('g1', 'GATE CSE', 'exam', 60), plan('g2', 'Amazon S
     await headerVisible(page, 'dark mode');
   } catch (e) {
     check('checks ran to the end', false, String(e).split('\n')[0]);
+    await shot('99-at-failure').catch(() => {});
   }
+  const webview = (await device.shell('dumpsys package com.google.android.webview | grep versionName')).toString().trim();
+  results.push(`INFO  WebView ${webview || 'not found'}`);
 
   fs.writeFileSync(`${OUT}/api${API}-results.txt`, results.join('\n') + '\n');
   await device.close();
