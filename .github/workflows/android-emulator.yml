@@ -1,6 +1,6 @@
 name: Check Android app on emulators
 
-# Installs the debug app on an Android 15 and an Android 10 emulator, opens
+# Installs the debug app on an Android 15 and an Android 11 emulator, opens
 # the main screens and saves screenshots. Fails if a title bar appears above
 # the app or the header's Feedback button is off screen.
 
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [35, 29]
+        api-level: [35, 30]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,6 +58,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          emulator-boot-timeout: 600
           script: adb install -r android/app/build/outputs/apk/debug/app-debug.apk && node .github/scripts/emulator-check.cjs
       - uses: actions/upload-artifact@v4
         if: always()

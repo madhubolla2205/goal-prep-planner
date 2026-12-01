@@ -120,12 +120,9 @@ const STATE = { goals: [plan('g1', 'GATE CSE', 'exam', 60), plan('g2', 'Amazon S
     const focus = (await device.shell('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"')).toString();
     check('Google Play link opens outside the app', !focus.includes(`${PKG}/`) || /chrome|browser|vending/i.test(focus), focus.trim().split('\n')[0]);
     await shot('09-after-play-link');
-    // Back to the app, where it was left.
-    await device.shell(`monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
-    await pause(2500);
-
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('.topbar button[aria-label="New plan"]').click();
+    // Back to the app: restart it, as the page is paused while Chrome is in front.
+    page = await launch();
+    await page.getByRole('button', { name: 'New plan' }).first().click();
     await pause(1200);
     await shot('10-new-plan');
 
